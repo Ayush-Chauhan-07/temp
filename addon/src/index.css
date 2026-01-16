@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for dynamic brand theming */
+:root {
+  --brand-primary: #2563EB;
+  --brand-secondary: #1E40AF;
+  --brand-accent: #F59E0B;
+  --brand-background: #FFFFFF;
+  --brand-text: #1F2937;
+  --brand-text-light: #6B7280;
+  --brand-heading-font: 'Montserrat', sans-serif;
+  --brand-body-font: 'Open Sans', sans-serif;
+}
+
+/* Base styles */
+body {
+  @apply bg-adobe-gray-50 text-adobe-gray-900 font-sans;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-adobe-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-adobe-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-adobe-gray-400;
+}
+
+/* Custom component styles */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-primary text-white hover:opacity-90 
+           focus:ring-brand-primary;
+  }
+
+  .btn-secondary {
+    @apply btn bg-adobe-gray-200 text-adobe-gray-800 hover:bg-adobe-gray-300 
+           focus:ring-adobe-gray-400;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-brand-primary text-brand-primary 
+           hover:bg-brand-primary hover:text-white focus:ring-brand-primary;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border border-adobe-gray-300 
+           bg-white text-adobe-gray-900 placeholder-adobe-gray-400
+           focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-adobe-gray-200 
+           overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-md hover:border-adobe-gray-300 
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-adobe-gray-700 mb-1;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-adobe-gray-900 mb-4;
+  }
+
+  .step-indicator {
+    @apply flex items-center justify-center w-8 h-8 rounded-full 
+           text-sm font-semibold transition-all duration-300;
+  }
+
+  .step-indicator-active {
+    @apply step-indicator bg-brand-primary text-white;
+  }
+
+  .step-indicator-completed {
+    @apply step-indicator bg-green-500 text-white;
+  }
+
+  .step-indicator-pending {
+    @apply step-indicator bg-adobe-gray-200 text-adobe-gray-500;
+  }
+}
+
+/* Animation utilities */
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+

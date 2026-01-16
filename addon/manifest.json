@@ -1,0 +1,49 @@
+{
+  "id": "repurpose-ai-addon",
+  "name": "RepurposeAI",
+  "version": "1.0.0",
+  "manifestVersion": 5,
+  "requirements": {
+    "apps": [
+      {
+        "name": "Express",
+        "apiVersion": 1
+      }
+    ]
+  },
+  "entryPoints": [
+    {
+      "type": "panel",
+      "id": "panel1",
+      "label": {
+        "default": "RepurposeAI"
+      },
+      "main": "index.html",
+      "documentSandbox": "documentSandbox/code.js",
+      "permissions": {
+        "sandbox": ["allow-popups", "allow-presentation", "allow-downloads"],
+        "oauth": [],
+        "clipboard": ["clipboard-write"],
+        "network": ["access"]
+      },
+      "icons": [
+        {
+          "width": 24,
+          "height": 24,
+          "href": "icons/icon-24.png",
+          "theme": ["lightest", "light", "dark", "darkest"],
+          "scale": [1, 2]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "href": "icons/icon-48.png",
+      "theme": ["lightest", "light", "dark", "darkest"],
+      "scale": [1, 2]
+    }
+  ]
+}
